@@ -1190,14 +1190,7 @@ export default function App() {
             <div style={styles.homeHeader}>
               <div style={styles.heroBubble1} />
               <div style={{ position: "relative", zIndex: 1 }}>
-                <div
-                  style={{ fontSize: 12, color: "#ccfbf1", fontWeight: 500 }}
-                >
-                  {session?.department || "Student Wellness"}
-                </div>
-                <div style={{ fontSize: 21, fontWeight: 800, marginTop: 2 }}>
-                  Hello, {session?.fullName?.split(" ")[0] || "Student"}
-                </div>
+                <span style={styles.logoTextWhite}>hapytude</span>
               </div>
               <button style={styles.bellBtn} onClick={() => setScreen("S15")}>
                 <Icon name="bell" size={18} color="#fff" />
@@ -1206,6 +1199,29 @@ export default function App() {
             </div>
 
             <div style={styles.scrollBody}>
+              {/* Shifted down from the header */}
+              <div style={{ padding: "2px 2px 0" }}>
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: "#0d9488",
+                    fontWeight: 700,
+                  }}
+                >
+                  {session?.department || "Student Wellness"}
+                </div>
+                <div
+                  style={{
+                    fontSize: 22,
+                    fontWeight: 800,
+                    color: "#0f172a",
+                    marginTop: 2,
+                  }}
+                >
+                  Hello, {session?.fullName?.split(" ")[0] || "Student"}
+                </div>
+              </div>
+
               {inProgress && (
                 <div style={styles.inProgBanner}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -2818,15 +2834,14 @@ const styles = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: "8px 20px",
+    padding: "6px 14px",
     borderRadius: 14,
-    background: "rgba(255,255,255,0.2)",
-    border: "1.5px solid rgba(255,255,255,0.45)",
-    margin: "0 auto",
+    background: "rgba(255,255,255,0.18)",
+    border: "1.5px solid rgba(255,255,255,0.42)",
   },
   logoTextWhite: {
     fontFamily: "'Pacifico', 'Brush Script MT', 'Segoe Script', cursive",
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: 400,
     letterSpacing: 0.5,
     lineHeight: 1.2,
@@ -2874,7 +2889,7 @@ const styles = {
   homeHeader: {
     background: "linear-gradient(135deg, #0284c7 0%, #0d9488 100%)",
     color: "#fff",
-    padding: "16px 16px 18px",
+    padding: "14px 16px",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
